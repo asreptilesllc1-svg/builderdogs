@@ -19,6 +19,7 @@
 <meta name="twitter:site" content="@BooMetaX">
 <meta name="theme-color" content="#0a0a0a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<script src="bd-config.js"></script>
 <script src="ddl-cards.js"></script>
 <script src="ddl-sales.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
@@ -141,6 +142,9 @@
   }
   #toast { position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#1f1f1f; border:1px solid var(--border2); padding:10px 16px; border-radius:10px; display:none; z-index:70; max-width:90vw; text-align:center; }
   #toast.show { display:block; }
+  .foot { text-align:center; padding:28px 16px 20px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; line-height:1.8; margin-top:36px; }
+  .foot a { color:var(--muted2); text-decoration:underline; }
+  .foot .disclaimer { max-width:560px; margin:8px auto 0; font-size:11px; }
 </style>
 </head>
 <body>
@@ -178,6 +182,12 @@
 
   <section id="manage" hidden></section>
 </main>
+
+<footer class="foot">
+  <div>Built by <a href="https://x.com/BooMetaX" target="_blank" rel="noopener">@BooMetaX</a> · Builder Dogs · for the Doginal Dogs community</div>
+  <div class="disclaimer">Builder Dogs is an independent fan project and is not affiliated with or endorsed by Doginal Dogs.</div>
+  <div class="disclaimer affiliate-disclosure">As an eBay Partner Network affiliate, Builder Dogs may earn a commission from qualifying purchases. This doesn't change the price you pay.</div>
+</footer>
 
 <div class="cartbar" id="cartbar" hidden><div class="in-bar">
   <div class="sum" id="cart-sum"></div>
@@ -276,6 +286,7 @@ function renderGrid(){
           <button class="btn${have?' in':''}" onclick="addToCart('${i.card_id}','${i.variant}')">${have ? 'Add more' : 'Add'}</button>`
           : `<button class="btn in" disabled>All ${have.qty} in cart</button>`}
         </div>
+        ${typeof window.bdEbayLinkHtml === 'function' && c.name ? window.bdEbayLinkHtml(c.name, { className: 'ebay-buy ebay-buy--tile' }) : ''}
       </div></article>`;
   }).join('') : `<div class="empty">No cards match. Try another search or version.</div>`;
 }
