@@ -109,6 +109,7 @@
           <select class="sel" id="card" aria-label="Card"></select>
           <button class="btn" type="button" id="rand" aria-label="Pick a random card">Random</button>
         </div>
+        <div id="ebay-buy-slot" style="margin-top:10px"></div>
       </div>
       <div class="field">
         <span class="lbl">Shirt color</span>
@@ -140,8 +141,10 @@
 <footer class="foot">
   <div>Built by <a href="https://x.com/BooMetaX" target="_blank" rel="noopener">@BooMetaX</a> · Builder Dogs · for the Doginal Dogs community</div>
   <div class="disclaimer">Builder Dogs is an independent fan project and is not affiliated with or endorsed by Doginal Dogs. <a href="https://shop.builderdogs.com" target="_blank" rel="noopener">Shop merch</a></div>
+  <div class="disclaimer affiliate-disclosure">As an eBay Partner Network affiliate, Builder Dogs may earn a commission from qualifying purchases. This doesn't change the price you pay.</div>
 </footer>
 
+<script src="bd-config.js"></script>
 <script src="ddl-cards.js"></script>
 <script>
 (function(){
@@ -165,8 +168,14 @@ if (SIZES.some(s => s[0] === p.get('size'))) st.size = p.get('size');
 
 $('card').innerHTML = CARDS.map(c => `<option value="${c.id}">${c.id} · ${c.name.replace(/[<>&]/g,'')}${c.fullArt ? ' (full art)' : ''}</option>`).join('');
 $('card').value = st.card.id;
-$('card').onchange = e => { st.card = CARDS.find(c => c.id === e.target.value); draw(); };
-$('rand').onclick = () => { st.card = CARDS[Math.floor(Math.random() * CARDS.length)]; $('card').value = st.card.id; draw(); };
+function refreshEbayLink(){
+  const slot = $('ebay-buy-slot');
+  if (!slot) return;
+  slot.innerHTML = (typeof window.bdEbayLinkHtml === 'function' && st.card)
+    ? window.bdEbayLinkHtml(st.card.name, { className: 'ebay-buy ebay-buy--tile' }) : '';
+}
+$('card').onchange = e => { st.card = CARDS.find(c => c.id === e.target.value); draw(); refreshEbayLink(); };
+$('rand').onclick = () => { st.card = CARDS[Math.floor(Math.random() * CARDS.length)]; $('card').value = st.card.id; draw(); refreshEbayLink(); };
 $('colors').innerHTML = COLORS.map(([k,n,h]) => `<button type="button" class="sw" role="radio" data-k="${k}"><i style="background:${h}"></i>${n}</button>`).join('');
 $('colors').onclick = e => { const b = e.target.closest('.sw'); if (b) { st.color = b.dataset.k; draw(); } };
 $('sizes').innerHTML = SIZES.map(([k,n,d]) => `<button type="button" role="radio" data-k="${k}">${n}<small>${d}</small></button>`).join('');
@@ -251,6 +260,7 @@ $('dl').onclick = () => {
 };
 (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("40px 'Black Ops One'"), document.fonts.load("600 22px 'Barlow Condensed'")]).catch(()=>{}) : Promise.resolve()).then(draw);
 draw();
+refreshEbayLink();
 })();
 </script>
 </body>

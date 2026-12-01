@@ -170,10 +170,13 @@ window.DDL_PRICE = (function(){
 
   function panelHtml(card){
     const versions = card.fullArt ? [['fullart','Full Art']] : [['base','Base'],['holo','Holo']];
+    const buy = (typeof window.bdEbayLinkHtml === 'function' && card && card.name)
+      ? `<div class="px-ebay">${window.bdEbayLinkHtml(card.name)}</div>` : '';
     return `<section class="px-panel">
       <header class="px-head"><span>Market value</span><span>eBay sold · through ${fmtDate(S.meta.updated)}</span></header>
       ${versions.map(([v,l]) => versionHtml(card.id, v, l)).join('')}
       ${gradedHtml(card.id)}
+      ${buy}
     </section>`;
   }
 
