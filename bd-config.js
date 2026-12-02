@@ -11,7 +11,7 @@
    names (Shiboshi, Gigatron) still return relevant results.
    ══════════════════════════════════════════════════════════════ */
 window.BD_CONFIG = window.BD_CONFIG || {};
-window.BD_CONFIG.EPN_CAMPID = 'EPN_CAMPAIGN_ID_PLACEHOLDER';
+window.BD_CONFIG.EPN_CAMPID = '5339268762';
 
 (function (w) {
   const SEARCH_SUFFIX = ' Doginal Dogs Legends';
@@ -27,7 +27,7 @@ window.BD_CONFIG.EPN_CAMPID = 'EPN_CAMPAIGN_ID_PLACEHOLDER';
   }
 
   function ebaySearchUrl(cardName) {
-    const campid = (w.BD_CONFIG && w.BD_CONFIG.EPN_CAMPID) || 'EPN_CAMPAIGN_ID_PLACEHOLDER';
+    const campid = (w.BD_CONFIG && w.BD_CONFIG.EPN_CAMPID) || '5339268762';
     const params = new URLSearchParams({
       _nkw: searchQuery(cardName),
       mkcid: '1',
