@@ -23,7 +23,7 @@ window.BD_CONFIG.EPN_CAMPID = '5339268762';
   }
 
   function searchQuery(cardName) {
-    return String(cardName || '').trim() + SEARCH_SUFFIX;
+    return (String(cardName || '').trim() + SEARCH_SUFFIX).trim();
   }
 
   function ebaySearchUrl(cardName) {
