@@ -64,6 +64,9 @@ DD Miami 2026 ran Dec 7 to 9 ([ddmiami.com](https://ddmiami.com)). @doginaldogs 
 ![@CornKry holds up the first DDL Championship trophy in front of a Doginal Dogs x Legends backdrop](img/issue-8/ddltcg-champion.jpg)
 *Image: [@DDLTCG](https://x.com/DDLTCG/status/2131471205907800447), Dec 11*
 
+![Hands holding the 1/1 Olujo Gary promo card, still sealed in its sleeve](img/issue-8/olujo-gary-1of1.jpg)
+*The 1/1 Olujo Gary promo, the first DDL championship card. Photo: BuilderDogs*
+
 "DDL History was made in Miami! ... the first-ever Legends champion was crowned," @DDLTCG posted ([Dec 11](https://x.com/DDLTCG/status/2131471199494426959)). In the same thread: "Congratulations to @CornKry on taking home the DDL championship trophy. From the online Swiss rounds to the live tables in Miami, Corn outplayed the field and earned the title of the first official DDL TCG Champion" ([Dec 11](https://x.com/DDLTCG/status/2131471205907800447)). "Swiss rounds" are online qualifying rounds where everyone keeps playing and players with similar records get matched up; the best players moved on to Miami.
 
 - **Final standings:** 1st @CornKry, 2nd @JagOBX, 3rd @Hofers, as posted by tournament organizer @KushMetaX ([Dec 8](https://x.com/KushMetaX/status/2130400937449533887)). @JagOBX confirmed his second place: "Legends aren't born, they're built" ([Dec 11](https://x.com/JagOBX/status/2131483082066702507)).
