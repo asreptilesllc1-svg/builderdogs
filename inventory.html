@@ -631,7 +631,8 @@ const db = createClient(
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhoc2N5bm5henh6d2RpY29icGtsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2MDI0NjYsImV4cCI6MjA5MTE3ODQ2Nn0.Pb_PvqfSsnvv8aWHli_L0Us1L7U250QzPzEF2NPgMxI'
 );
 
-const CARDS = (window.DDL_CARDS || []).filter(c => !c.sealed);
+// Promos and digital beta test cards are not part of the 111-card set / 203-version master set.
+const CARDS = (window.DDL_CARDS || []).filter(c => !c.sealed && !c.promo && !c.beta);
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const CLASSES = [...new Set(CARDS.map(c => c.class))].sort();
 
@@ -1797,5 +1798,6 @@ setView('binder');
 initAuth();
 loadInventory();
 </script>
+<script src="/holiday.js" defer></script>
 </body>
 </html>
