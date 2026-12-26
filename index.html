@@ -528,7 +528,7 @@
   // Typical value for every card version that has sold
   const ranked = [];
   DDL_CARDS.forEach(c => {
-    if (c.sealed) return;
+    if (c.sealed || c.beta) return;
     (c.fullArt ? ['fullart'] : ['base', 'holo']).forEach(v => {
       const r = P.get(c.id, v);
       if (r.typical != null) ranked.push({ c, v, value: r.typical, n: r.confirmed.length });
@@ -633,5 +633,6 @@
   document.addEventListener('click', e => { if (!document.getElementById('find').contains(e.target)) list.hidden = true; });
 })();
 </script>
+<script src="/holiday.js" defer></script>
 </body>
 </html>

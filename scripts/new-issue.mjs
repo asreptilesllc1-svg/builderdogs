@@ -283,6 +283,7 @@ ${main}
   });
 })();
 </script>
+<script src="/holiday.js" defer></script>
 </body>
 </html>
 `;
