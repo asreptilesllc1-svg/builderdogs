@@ -395,6 +395,9 @@
         <option value="">All Types</option><option>Creature</option><option>Spell</option><option>Trap</option>
       </select>
       <select class="sel" id="gallery-rarity" onchange="renderGallery()"><option value="">All Rarities</option></select>
+      <select class="sel" id="gallery-set" onchange="renderGallery()" aria-label="Card group">
+        <option value="">All cards (set, promos &amp; beta)</option><option value="set">Rise of the Pack set</option><option value="promo">Promo cards</option><option value="beta">Beta test cards</option>
+      </select>
       <select class="sel" id="gallery-cost" onchange="renderGallery()">
         <option value="">Any Cost</option>
         <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
@@ -479,6 +482,8 @@
 <script>
 /* ══════════════ STATE ══════════════ */
 const CARDS = (window.DDL_CARDS || []).slice();
+// The 111-card Rise of the Pack set only (no promos, no digital beta test cards).
+const SET_CARDS = CARDS.filter(c => !c.promo && !c.beta);
 const META = window.DDL_META || { CLASSES:[], RARITIES:[], KEYWORDS:{}, totalCards:CARDS.length, deckSize:40 };
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 
@@ -539,7 +544,7 @@ function cardTile(c, opts={}) {
       <div class="card-body">
         <div class="card-name">${esc(c.name)} <span class="card-id">${esc(c.id)}</span></div>
         <div class="card-meta"><span>${esc(c.class)}</span>${stat}</div>
-        ${typeof window.bdEbayLinkHtml === 'function' ? window.bdEbayLinkHtml(c.name, { className: 'ebay-buy ebay-buy--tile' }) : ''}
+        ${!c.beta && typeof window.bdEbayLinkHtml === 'function' ? window.bdEbayLinkHtml(c.name, { className: 'ebay-buy ebay-buy--tile' }) : ''}
       </div>
     </div>`;
 }
@@ -551,10 +556,12 @@ function renderGallery() {
   const ty = document.getElementById('gallery-type').value;
   const ra = document.getElementById('gallery-rarity').value;
   const co = document.getElementById('gallery-cost').value;
-  const anyFilter = q||cl||ty||ra||co!=='';
+  const st = (document.getElementById('gallery-set')||{}).value || '';
+  const anyFilter = q||cl||ty||ra||co!==''||st;
   const out = CARDS.filter(c => {
     if (c.sealed) return !anyFilter;   // mystery tiles only show when browsing unfiltered
-    return (!q || c.name.toLowerCase().includes(q)) &&
+    return (!st || (st==='promo' ? !!c.promo : st==='beta' ? !!c.beta : (!c.promo && !c.beta))) &&
+      (!q || c.name.toLowerCase().includes(q)) &&
       (!cl || c.class===cl) && (!ty || c.type===ty) && (!ra || c.rarity===ra) &&
       (co==='' || (co==='6' ? c.cost>=6 : c.cost===+co));
   });
@@ -569,7 +576,7 @@ function renderDeckBrowser(){
   const cl = document.getElementById('deck-class').value;
   const ty = document.getElementById('deck-type').value;
   const out = CARDS.filter(c =>
-    !c.sealed &&
+    !c.sealed && !c.beta && !c.promo &&
     (!q||c.name.toLowerCase().includes(q)) && (!cl||c.class===cl) && (!ty||c.type===ty)
   );
   const grid = document.getElementById('deck-browser');
@@ -763,7 +770,7 @@ function shareDeck(){
 }
 
 /* ══════════════ CARD MODAL ══════════════ */
-function marketHtml(c){ return window.DDL_PRICE ? DDL_PRICE.panelHtml(c) : ''; }
+function marketHtml(c){ if (c && c.promo && !(window.DDL_SALES && (DDL_SALES.sales||[]).some(x => x.id === c.id && x.k !== 'best_offer'))) return '<p class="promo-note" style="color:var(--muted);font-size:13px;margin:10px 0">Promo card. No confirmed eBay sales for this promo are recorded in the tracker yet.</p>' + (typeof window.bdEbayLinkHtml === 'function' ? '<div class="px-ebay">' + window.bdEbayLinkHtml(c.name) + '</div>' : ''); if (c && c.beta) return '<p class="beta-note" style="color:var(--muted);font-size:13px;margin:10px 0">Digital beta test card from the online game at ddltcg.com/play. Not a physical Rise of the Pack card, so there is no eBay sold-price data.</p>'; return window.DDL_PRICE ? DDL_PRICE.panelHtml(c) : ''; }
 function openCard(id){
   const c = byId[id]; if(!c || c.sealed) return;
   const art = c.image
@@ -779,7 +786,7 @@ function openCard(id){
          <div class="modal-stat"><div class="modal-stat-val" style="color:var(--blue)">${c.cost}</div><div class="modal-stat-lbl">Cost</div></div>
        </div>` : '';
   const tierTag = c.tier ? `<span class="tag" style="color:var(--gold);border-color:rgba(245,200,66,0.4)">${esc(c.tier)}</span>` : '';
-  const scarcity = (c.rarityPct != null) ? `
+  const scarcity = (c.rarityPct != null && !c.promo) ? `
     <div class="scarcity">
       <div class="scarcity-top"><span>Pull Rate</span><span class="scarcity-pct">${c.rarityPct}%</span></div>
       <div class="scarcity-track"><div class="scarcity-fill" style="width:${Math.max(2,c.rarityPct)}%;background:${rarityColor(c.rarity)}"></div></div>
@@ -791,7 +798,7 @@ function openCard(id){
       <span class="tag" style="color:${classColor(c.class)};border-color:${classColor(c.class)}">${esc(c.class)}</span>
       <span class="tag">${esc(c.type)}</span>
       ${c.keyword?`<span class="tag">${esc(c.keyword)}</span>`:''}
-      <span class="tag" style="color:${rarityColor(c.rarity)};border-color:${rarityColor(c.rarity)}">${esc(c.rarity)}</span>
+      ${c.rarity ? `<span class="tag" style="color:${rarityColor(c.rarity)};border-color:${rarityColor(c.rarity)}">${esc(c.rarity)}</span>` : ''}
       ${tierTag}
     </div>
     ${scarcity}
@@ -868,7 +875,7 @@ function initDecks(){
 /* ══════════════ BOOT ══════════════ */
 populateSelects();
 (function(){
-  const rev = CARDS.filter(c=>!c.sealed).length;
+  const rev = SET_CARDS.filter(c=>!c.sealed).length;
   const el = document.getElementById('reveal-counter');
   if (rev >= META.totalCards) {
     el.innerHTML = `<strong>All ${META.totalCards}</strong> cards · the complete set`;
@@ -882,9 +889,10 @@ refreshDeckPicker();
 // Open a card directly from a link, e.g. legends.html?card=V054
 (function(){
   const id = (new URLSearchParams(location.search).get('card') || '').toUpperCase();
-  if (/^V\d{3}$/.test(id) && byId[id]) openCard(id);
+  if (/^[VB]\d{3}$/.test(id) && byId[id]) openCard(id);
 })();
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal({target:{id:'modal-bg'}}); });
 </script>
+<script src="/holiday.js" defer></script>
 </body>
 </html>

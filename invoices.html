@@ -148,7 +148,8 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const WORKER = 'https://builderdogs-admin.asreptilesllc1.workers.dev';
 const SITE = 'https://builderdogs.com';
 const db = window.supabase.createClient(SB_URL, SB_KEY);
-const CARDS = (window.DDL_CARDS || []).filter(c => !c.sealed);
+// Promos and digital beta test cards are not part of the 111-card set.
+const CARDS = (window.DDL_CARDS || []).filter(c => !c.sealed && !c.promo && !c.beta);
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const VER = { base:'Base', holo:'Holo', fullart:'Full Art' };
 const METHOD = { shop_pay:'Shop Pay / card', doge:'DOGE', cash:'Cash', other:'Other' };
