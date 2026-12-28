@@ -99,3 +99,5 @@ On Dec 22, @DDLTCG interviewed its first champion, **@CornKry**, about all five 
 Taking second in the very first Beta Cup was a blast. Dro earned it, and getting to design a Creature card with the team is wild. If you've never played, the game is free in your browser. Come find me on the ladder.
 
 *— Boo (@BooMetaX)*
+
+*BuilderDogs is an independent fan publication and is not affiliated with Doginal Dogs or DDL TCG. Photos credited "Image: @DDLTCG" are used with permission and link to the original post. Prices are past sales or list prices, not financial or investment advice.*
